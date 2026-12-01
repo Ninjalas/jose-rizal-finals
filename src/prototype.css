@@ -1,0 +1,491 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+  background: #172725;
+}
+
+html.rizal-pre-entry,
+body.rizal-pre-entry {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+main {
+  width: 100%;
+  overflow: clip;
+}
+
+.rizal-app {
+  width: 100%;
+  overflow: clip;
+}
+
+.rizal-opening-shell {
+  position: relative;
+  height: 100svh;
+  min-height: 100svh;
+}
+
+.rizal-opening-shell .fit-root {
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.rizal-opening-shell .fit-hero {
+  height: 100svh;
+  min-height: 100svh;
+}
+
+.rizal-opening-shell--entering {
+  position: relative;
+  z-index: 1000;
+}
+
+.rizal-opening-shell--entering .fit-root {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.rizal-app .bl-top {
+  gap: 14px;
+}
+
+.rizal-app .bl-mark {
+  flex: 0 0 auto;
+}
+
+.rizal-app .bl-top nav {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.rizal-app .bl-top .bl-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  max-width: 100%;
+  gap: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-color: var(--bl-saffron) transparent;
+  scrollbar-width: thin;
+}
+
+.rizal-app .bl-top .bl-tabs::-webkit-scrollbar {
+  height: 3px;
+}
+
+.rizal-app .bl-top .bl-tabs::-webkit-scrollbar-thumb {
+  background: var(--bl-saffron);
+}
+
+.rizal-app .bl-top .bl-tab {
+  flex: 0 0 auto;
+  padding-inline: 10px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.rizal-timeline {
+  --rt-paper: #e8dfc9;
+  --rt-ink: #2e241c;
+  --rt-muted: #685747;
+  --rt-rule: rgba(91, 63, 43, 0.3);
+  --rt-accent: #763d2d;
+  position: relative;
+  padding: clamp(4.5rem, 9vw, 9rem) clamp(1.25rem, 6vw, 6rem) clamp(5rem, 10vw, 10rem);
+  color: var(--rt-ink);
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(255, 249, 231, 0.48), transparent 38rem),
+    var(--rt-paper);
+  font-family: "Crimson Pro", Georgia, "Times New Roman", serif;
+}
+
+.rizal-timeline__header,
+.rizal-timeline__list,
+.rizal-timeline__credits {
+  width: min(100%, 78rem);
+  margin-inline: auto;
+}
+
+.rizal-timeline__header h2 {
+  max-width: 13ch;
+  margin: 0;
+  font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  font-size: clamp(2.7rem, 6.2vw, 5rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.rizal-timeline__period {
+  margin: 1.4rem 0 0;
+  color: var(--rt-accent);
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.rizal-timeline__intro {
+  max-width: 62ch;
+  margin: 1rem 0 0;
+  font-size: clamp(1.12rem, 1.6vw, 1.35rem);
+  line-height: 1.5;
+}
+
+.rizal-timeline__question {
+  max-width: 62ch;
+  margin: 2rem 0 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--rt-rule);
+  background: rgba(255, 249, 231, 0.38);
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.rizal-timeline__question strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--rt-accent);
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+.rizal-timeline__draft {
+  max-width: 68ch;
+  margin: 1.6rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rt-rule);
+  color: var(--rt-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.rizal-timeline__book-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.7rem;
+  color: var(--rt-accent);
+  font-size: 1.05rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.rizal-timeline__book-link:hover {
+  color: #4b281f;
+}
+
+.rizal-timeline__book-link:focus-visible,
+.rizal-timeline__references a:focus-visible,
+.rizal-timeline__credits a:focus-visible,
+.rizal-timeline__references summary:focus-visible {
+  outline: 2px solid var(--rt-accent);
+  outline-offset: 4px;
+}
+
+.rizal-timeline__list {
+  position: relative;
+  margin-top: clamp(3.5rem, 7vw, 6.5rem);
+  padding: 0;
+  list-style: none;
+}
+
+.rizal-timeline__list::before {
+  position: absolute;
+  top: 0.3rem;
+  bottom: 1.8rem;
+  left: 12.5rem;
+  width: 1px;
+  background: var(--rt-rule);
+  content: "";
+}
+
+.rizal-timeline__entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 4rem;
+  padding: 0 0 3.2rem;
+}
+
+.rizal-timeline__entry + .rizal-timeline__entry {
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--rt-rule);
+}
+
+.rizal-timeline__entry::before {
+  position: absolute;
+  top: 0.55rem;
+  left: 12.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--rt-paper);
+  border-radius: 50%;
+  background: var(--rt-accent);
+  box-shadow: 0 0 0 1px var(--rt-accent);
+  content: "";
+}
+
+.rizal-timeline__entry + .rizal-timeline__entry::before {
+  top: 3.05rem;
+}
+
+.rizal-timeline__date {
+  padding-top: 0.1rem;
+  text-align: right;
+}
+
+.rizal-timeline__date time {
+  display: block;
+  color: var(--rt-accent);
+  font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.rizal-timeline__date span {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--rt-muted);
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+.rizal-timeline__story {
+  max-width: 62ch;
+}
+
+.rizal-timeline__story h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3.3vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.rizal-timeline__thread {
+  margin: 0 0 0.45rem;
+  color: var(--rt-muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.045em;
+}
+
+.rizal-timeline__story > p:not(.rizal-timeline__thread) {
+  margin: 0.9rem 0 0;
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+
+.rizal-timeline__meaning {
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rt-rule);
+  color: #594735;
+  font-style: italic;
+}
+
+.rizal-timeline__meaning strong,
+.rizal-timeline__review strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--rt-ink);
+  font-size: 0.95rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.rizal-timeline__review {
+  padding: 0.75rem 0 0;
+  border-top: 1px dashed var(--rt-rule);
+  color: #603b2e;
+}
+
+.rizal-timeline__reflection {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rt-rule);
+}
+
+.rizal-timeline__reflection h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  font-size: 2rem;
+  text-wrap: balance;
+}
+
+.rizal-timeline__reflection > p {
+  max-width: 68ch;
+  margin: 0.7rem 0 0;
+  color: var(--rt-muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.rizal-timeline__reflection ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1.35rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rt-rule);
+  list-style: none;
+}
+
+.rizal-timeline__reflection li {
+  padding: 1rem 1.25rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.rizal-timeline__reflection li + li {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--rt-rule);
+}
+
+.rizal-timeline__references {
+  margin-top: 1rem;
+  font-size: 0.98rem;
+}
+
+.rizal-timeline__references summary {
+  width: fit-content;
+  color: var(--rt-accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.rizal-timeline__references ul,
+.rizal-timeline__credits ul {
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rizal-timeline__references li,
+.rizal-timeline__credits li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.8rem;
+  margin-top: 0.55rem;
+  line-height: 1.4;
+}
+
+.rizal-timeline__references a,
+.rizal-timeline__credits a {
+  color: var(--rt-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.rizal-timeline__references li span,
+.rizal-timeline__credits li span {
+  color: var(--rt-muted);
+  font-size: 0.9rem;
+}
+
+.rizal-timeline__credits {
+  margin-top: 3.5rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rt-rule);
+}
+
+.rizal-timeline__credits h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  font-size: 2rem;
+}
+
+.rizal-timeline__credits > p {
+  max-width: 68ch;
+  margin: 0.7rem 0 0;
+  color: var(--rt-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .rizal-timeline {
+    padding-inline: 1.2rem;
+  }
+
+  @media (max-width: 860px) {
+    .rizal-app .bl-top nav {
+      display: none;
+    }
+
+    .rizal-app .bl-top .bl-tabs {
+      display: none;
+    }
+  }
+
+  .rizal-timeline__list::before {
+    left: 5.8rem;
+  }
+
+  .rizal-timeline__entry {
+    grid-template-columns: 4.8rem minmax(0, 1fr);
+    gap: 1.9rem;
+    padding-bottom: 2.4rem;
+  }
+
+  .rizal-timeline__entry + .rizal-timeline__entry {
+    padding-top: 1.9rem;
+  }
+
+  .rizal-timeline__entry::before {
+    top: 0.5rem;
+    left: 5.55rem;
+  }
+
+  .rizal-timeline__entry + .rizal-timeline__entry::before {
+    top: 2.4rem;
+  }
+
+  .rizal-timeline__date time {
+    font-size: 1.08rem;
+    overflow-wrap: anywhere;
+  }
+
+  .rizal-timeline__date span {
+    font-size: 0.85rem;
+  }
+
+  .rizal-timeline__reflection ul {
+    grid-template-columns: 1fr;
+  }
+
+  .rizal-timeline__reflection li {
+    padding: 0.9rem 0;
+  }
+
+  .rizal-timeline__reflection li + li {
+    padding-left: 0;
+    border-top: 1px solid var(--rt-rule);
+    border-left: 0;
+  }
+}
