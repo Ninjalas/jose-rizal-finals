@@ -30,6 +30,9 @@ import brindisPaintings from "../../ASSETS/images/juan_luna_spoliarium_hidalgo_b
 import maximoViolaPortrait from "../../ASSETS/images/rizal_europe_1882_1891_p06_img02_maximo_viola_portrait.jpg";
 import rizalEyeTreatmentPainting from "../../ASSETS/images/rizal_europe_1882_1891_p07_img01_rizal_operating_mother_eye_painting.jpg";
 import londonHolbornViaduct from "../../ASSETS/images/rizal_europe_1882_1891_p08_img04_london_holborn_viaduct_street.jpg";
+import hongKongTravelScene from "../../ASSETS/images/rizal_europe_1882_1891_p08_img01_hong_kong_street.jpg";
+import japanTravelProcession from "../../ASSETS/images/rizal_europe_1882_1891_p08_img02_japan_procession.jpg";
+import unitedStatesTravelScene from "../../ASSETS/images/rizal_europe_1882_1891_p08_img03_us_classical_building.jpg";
 import noliCover from "../../ASSETS/images/rizal_europe_1882_1891_p06_img01_noli_me_tangere_original_cover.png";
 import morgaEdition from "../../ASSETS/images/rizal_europe_1882_1891_p09_img02_morga_sucesos_1890_rizal_edition.png";
 import morga1609TitlePage from "../../ASSETS/images/rizal_europe_1882_1891_p09_img01_morga_sucesos_1609_title_page.png";
@@ -831,9 +834,38 @@ export const RIZAL_EVENTS: RizalEvent[] = [
     place: "East Asia and the United States",
     thread: "Travel and observation",
     summary:
-      "Rizal spent time in Hong Kong and Japan before crossing the Pacific to the United States. The supplied chronology says he observed local societies and encountered racial discrimination.",
+      "After leaving the Philippines, Rizal spent about two weeks in Hong Kong, traveled through Japan, and crossed the Pacific to the United States before reaching London.",
     significance:
-      "The journey broadened his comparisons beyond Spanish colonial rule, though the PDF’s brief account needs fuller source verification.",
+      "The journey exposed him to different societies and institutions, while the supplied account records that he also encountered racial discrimination in the United States.",
+    images: [
+      {
+        src: hongKongTravelScene,
+        alt: "Historic Hong Kong street scene used as period context for Rizal’s 1888 stay.",
+        label: "Hong Kong",
+        caption:
+          "Historic Hong Kong context image reproduced in the supplied Europe chronology PDF, p. 8.",
+        width: 350,
+        height: 205,
+      },
+      {
+        src: japanTravelProcession,
+        alt: "Historic Japanese procession used as period context for Rizal’s 1888 visit.",
+        label: "Japan",
+        caption:
+          "Historic Japanese context image reproduced in the supplied Europe chronology PDF, p. 8.",
+        width: 350,
+        height: 205,
+      },
+      {
+        src: unitedStatesTravelScene,
+        alt: "Historic classical colonnade in the United States used as context for Rizal’s 1888 travels.",
+        label: "United States",
+        caption:
+          "United States context image reproduced in the supplied Europe chronology PDF, p. 8.",
+        width: 350,
+        height: 205,
+      },
+    ],
     sourceIds: ["europePdf"],
     sourcePages: { europePdf: "6–7" },
   },
@@ -1344,7 +1376,7 @@ function chapterIllustrations(eventIds: string[], excludedSources: string[] = []
     if (!event) throw new Error(`Unknown Rizal event for book illustrations: ${eventId}`);
 
     const images = event.images ?? (event.image ? [event.image] : []);
-    if (!images.length) throw new Error(`Rizal event has no image to add to the book: ${eventId}`);
+    if (!images.length) return [];
 
     return images
       .filter((image) => !excludedSources.includes(image.src))
@@ -1432,7 +1464,7 @@ export const RIZAL_CHAPTERS: BlLegend[] = [
   },
   {
     name: "Europe",
-    title: "Study beyond home",
+    title: "Study, service & a national voice",
     city: "Spain, France & Germany · 1882–1886",
     layout: "terrace",
     engraving: "harbour",
@@ -1440,28 +1472,30 @@ export const RIZAL_CHAPTERS: BlLegend[] = [
     artifact: {
       src: brindisPaintings,
       alt: "Side-by-side reproductions of Spoliarium by Juan Luna and Las Vírgenes Cristianas Expuestas al Populacho by Félix Resurrección Hidalgo.",
-      label: "Filipino artists in Europe",
+      label: "Talent, dignity & equality",
       caption: "Source PDF p. 3 · reproduction credit/license unverified",
       position: { x: 88, y: 72, size: 22, mobileX: 82, mobileY: 82, mobileSize: 24 },
     },
     story: [
-      "Rizal left Manila in 1882 to study in Europe. In Madrid he pursued Medicine and Philosophy and Letters, and in Paris and Heidelberg he trained in ophthalmology.",
-      "At a Madrid banquet honoring Juan Luna and Félix Resurrección Hidalgo, Rizal praised the artists’ work and argued for Filipino talent and equality. The paintings shown here are the works paired with that speech in the supplied chronology, not illustrations of Rizal delivering it.",
+      "On 3 May 1882, Rizal secretly left Manila aboard the Salvadora under the name José Mercado, with only his brother Paciano knowing the plan. In Barcelona and Madrid, he studied Medicine and Philosophy and Letters while continuing studies in art, fencing, and languages.",
+      "At the 25 September 1884 banquet for Juan Luna and Félix Resurrección Hidalgo, his Brindis defended Filipino talent and argued for equality among peoples.",
     ],
     continued: [
-      "Verify exact degree titles and dates against university records; the reproduced diplomas document credentials, not the breadth of his education.",
+      "He completed his medical licentiate in 1884 and his Philosophy and Letters degree in 1885. In Paris and Heidelberg, he trained in ophthalmology with Louis de Wecker and Otto Becker, partly to help his mother, Teodora Alonso.",
+      "The 1886 poem “A las Flores de Heidelberg” turned homesickness toward memories of the Philippines. Europe gave Rizal new standards for judging colonial society while literature, medicine, and public debate became tools for reform.",
     ],
     illustrations: chapterIllustrations(
       [
+        "amor-patrio",
         "departure-for-europe",
         "barcelona-and-madrid",
         "licentiate-in-medicine",
+        "brindis-speech",
         "licentiate-in-philosophy",
         "ophthalmology-training",
         "flores-de-heidelberg",
-        "brindis-speech",
       ],
-      [brindisPaintings],
+      [brindisPaintings, madridUniversityPostcard],
     ),
     note: "Europe gave his thoughts new rooms and audiences, without loosening his attachment to home.",
     seed: 33,
@@ -1474,11 +1508,14 @@ export const RIZAL_CHAPTERS: BlLegend[] = [
     engraving: "harbour",
     tone: "graphite",
     story: [
-      "Rizal completed Noli Me Tangere in Berlin in 1887. With help from Máximo Viola, the novel was printed and dedicated “To My Fatherland.”",
-      "Its fictional lives exposed abuses and inequality in colonial society. The work drew opposition, and Rizal left for Hong Kong in 1888.",
+      "Rizal completed Noli Me Tangere in Berlin in February 1887. Máximo Viola helped finance the March printing, and Rizal dedicated the novel “To My Fatherland.”",
+      "Through invented lives and communities, it portrayed corruption, discrimination, abuse, and the unequal conditions that shaped Filipino society under Spanish rule.",
+      "The novel drew opposition from conservative and colonial authorities. Rizal returned to the Philippines in August 1887 and later left for Hong Kong in February 1888.",
     ],
     continued: [
-      "The characters should not be read as one-to-one portraits; Rizal’s fiction stages social conditions through invention.",
+      "The Noli made fiction a form of public witness. Its characters were not one-to-one portraits; their conflicts staged how social power, religion, property, education, and fear could constrain ordinary lives.",
+      "Máximo Viola’s help carried the manuscript from private writing into public circulation. Publication expanded Rizal’s audience, but it also brought censorship and political danger.",
+      "Read together, composition, printing, reception, and exile show literature becoming part of reform: a way to name injustice and invite Filipinos to examine the society around them.",
     ],
     illustrations: chapterIllustrations(
       ["noli-published", "return-in-1887"],
@@ -1502,14 +1539,15 @@ export const RIZAL_CHAPTERS: BlLegend[] = [
     engraving: "garden",
     tone: "sepia",
     story: [
-      "Rizal traveled through Asia and the United States before settling in London to study Philippine history. He annotated Antonio de Morga’s Sucesos de las Islas Filipinas, an account first published in 1609.",
-      "He also wrote for La Solidaridad on education, women’s rights, labor, history, and the Philippines’ future.",
+      "After the opposition to Noli Me Tangere, Rizal traveled through Hong Kong and Japan, crossed the Pacific to the United States, and arrived in London in May 1888.",
+      "At the British Museum, he studied Philippine history. His work on Antonio de Morga’s Sucesos de las Islas Filipinas used a 1609 account to show that Filipinos had culture and organized societies before Spanish rule.",
     ],
     continued: [
-      "The open book shown here is Rizal’s 1890 annotated edition. His notes used an earlier account as evidence of Filipino society before Spanish rule, challenging colonial claims about the country’s past.",
+      "Rizal published his annotated Morga edition in Paris in 1890. From 1889 to 1890, he also wrote for La Solidaridad about education, women’s rights, labor, and the Philippines’ future.",
+      "Essays such as “The Philippines a Century Hence,” “Los Agricultores Filipinos,” and “Letter to the Young Women of Malolos” challenged colonial assumptions and defended dignity through evidence and public discussion.",
     ],
     illustrations: chapterIllustrations(
-      ["arrival-in-london", "morga-annotations", "la-solidaridad"],
+      ["asia-and-america-travel", "arrival-in-london", "morga-annotations", "la-solidaridad"],
       [morgaEdition],
     ),
     artifact: {
@@ -1530,11 +1568,14 @@ export const RIZAL_CHAPTERS: BlLegend[] = [
     engraving: "fort",
     tone: "graphite",
     story: [
-      "El Filibusterismo was published in Ghent in 1891 with help from friends, especially Valentin Ventura. Rizal dedicated the novel to Gómez, Burgos, and Zamora.",
-      "The story follows the world of Noli Me Tangere into the darker terrain of failed reform, revenge, and violence.",
+      "Published in Ghent in 1891, El Filibusterismo was made possible with help from friends, especially Valentin Ventura. Rizal dedicated it to the martyred priests Gómez, Burgos, and Zamora.",
+      "The novel carried its characters into a more severe world shaped by continuing oppression. Reform has not removed exploitation, corruption, fear, or social inequality.",
+      "Its themes of revenge and violence force readers to consider the moral consequences of colonial pressure and failed change.",
     ],
     continued: [
-      "Its fictional path exposes the moral costs of oppression and resistance; Simoun is not a direct portrait of Rizal.",
+      "Simoun is a fictional creation, not a direct portrait of Rizal. The novel asks whether patience, secrecy, armed resistance, or silence can bring justice without creating further harm.",
+      "The dedication to Gómez, Burgos, and Zamora linked the story to the memory of 1872 and to the costs faced by Filipinos who challenged colonial authority.",
+      "Where the Noli exposed an unjust order, the Fili examined what that order could make people contemplate in desperation. Neither novel offered an entirely safe or simple answer.",
     ],
     artifact: {
       src: elFiliCover,
